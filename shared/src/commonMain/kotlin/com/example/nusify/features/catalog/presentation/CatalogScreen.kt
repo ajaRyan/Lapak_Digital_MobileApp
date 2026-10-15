@@ -46,6 +46,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
@@ -53,6 +54,7 @@ import com.example.nusify.core.designsystem.components.EmptyView
 import com.example.nusify.core.designsystem.components.ErrorView
 import com.example.nusify.core.designsystem.components.LoadingView
 import com.example.nusify.core.designsystem.components.NusifyTopBar
+import com.example.nusify.core.designsystem.theme.NusifyTheme
 import com.example.nusify.features.catalog.domain.model.Product
 
 @Composable
@@ -73,6 +75,32 @@ fun CatalogScreen(
             }
         }
     }
+
+    CatalogContent(
+        uiState = uiState,
+        onSearchChange = { viewModel.handleIntent(CatalogUiIntent.Search(it)) },
+        onClearSearch = { viewModel.handleIntent(CatalogUiIntent.Search("")) },
+        onSelectCategory = { viewModel.handleIntent(CatalogUiIntent.SelectCategory(it)) },
+        onProductClick = { viewModel.handleIntent(CatalogUiIntent.SelectProduct(it)) },
+        onRetryClick = { viewModel.handleIntent(CatalogUiIntent.Refresh) },
+        onLogoutClick = onLogoutClick,
+        modifier = modifier,
+        snackbarHostState = snackbarHostState
+    )
+}
+
+@Composable
+fun CatalogContent(
+    uiState: CatalogUiState,
+    onSearchChange: (String) -> Unit,
+    onClearSearch: () -> Unit,
+    onSelectCategory: (String) -> Unit,
+    onProductClick: (Long) -> Unit,
+    onRetryClick: () -> Unit,
+    onLogoutClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
+) {
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -99,7 +127,7 @@ fun CatalogScreen(
         ) {
             OutlinedTextField(
                 value = uiState.searchQuery,
-                onValueChange = { viewModel.handleIntent(CatalogUiIntent.Search(it)) },
+                onValueChange = onSearchChange,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -119,7 +147,7 @@ fun CatalogScreen(
                 ),
                 trailingIcon = {
                     if (uiState.searchQuery.isNotEmpty()) {
-                        IconButton(onClick = { viewModel.handleIntent(CatalogUiIntent.Search("")) }) {
+                        IconButton(onClick = onClearSearch) {
                             Text(text = "✕", fontSize = 14.sp)
                         }
                     }
@@ -137,7 +165,7 @@ fun CatalogScreen(
                     val isSelected = category == uiState.selectedCategory
                     FilterChip(
                         selected = isSelected,
-                        onClick = { viewModel.handleIntent(CatalogUiIntent.SelectCategory(category)) },
+                        onClick = { onSelectCategory(category) },
                         label = {
                             Text(
                                 text = category.replaceFirstChar { it.uppercase() },
@@ -162,7 +190,7 @@ fun CatalogScreen(
                     uiState.errorMessage != null && uiState.products.isEmpty() -> {
                         ErrorView(
                             message = uiState.errorMessage ?: "Failed to load catalog",
-                            onRetry = { viewModel.handleIntent(CatalogUiIntent.Refresh) }
+                            onRetry = onRetryClick
                         )
                     }
                     uiState.filteredProducts.isEmpty() -> {
@@ -185,7 +213,7 @@ fun CatalogScreen(
                             ) { product ->
                                 ProductCard(
                                     product = product,
-                                    onClick = { viewModel.handleIntent(CatalogUiIntent.SelectProduct(product.id)) }
+                                    onClick = { onProductClick(product.id) }
                                 )
                             }
                         }
@@ -280,5 +308,68 @@ private fun ProductCard(
                 }
             }
         }
+    }
+}
+
+@Preview
+@Composable
+fun CatalogScreenPreview() {
+    NusifyTheme {
+        CatalogContent(
+            uiState = CatalogUiState(
+                products = listOf(
+                    Product(
+                        id = 1L,
+                        title = "Fjallraven Backpack Fits 15 Laptops",
+                        price = 109.95,
+                        description = "Your perfect pack for everyday use and walks in the forest.",
+                        category = "men's clothing",
+                        imageUrl = "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg",
+                        rating = 3.9,
+                        reviewCount = 120,
+                    ),
+                    Product(
+                        id = 2L,
+                        title = "Mens Casual Premium Slim Fit T-Shirts",
+                        price = 22.3,
+                        description = "Slim-fitting style, contrast raglan long sleeve.",
+                        category = "men's clothing",
+                        imageUrl = "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UT_.jpg",
+                        rating = 4.1,
+                        reviewCount = 259,
+                    ),
+                ),
+                filteredProducts = listOf(
+                    Product(
+                        id = 1L,
+                        title = "Fjallraven Backpack Fits 15 Laptops",
+                        price = 109.95,
+                        description = "Your perfect pack for everyday use and walks in the forest.",
+                        category = "men's clothing",
+                        imageUrl = "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg",
+                        rating = 3.9,
+                        reviewCount = 120,
+                    ),
+                    Product(
+                        id = 2L,
+                        title = "Mens Casual Premium Slim Fit T-Shirts",
+                        price = 22.3,
+                        description = "Slim-fitting style, contrast raglan long sleeve.",
+                        category = "men's clothing",
+                        imageUrl = "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UT_.jpg",
+                        rating = 4.1,
+                        reviewCount = 259,
+                    ),
+                ),
+                categories = listOf("All", "electronics", "jewelery", "men's clothing", "women's clothing"),
+                selectedCategory = "All",
+            ),
+            onSearchChange = {},
+            onClearSearch = {},
+            onSelectCategory = {},
+            onProductClick = {},
+            onRetryClick = {},
+            onLogoutClick = {},
+        )
     }
 }

@@ -1,6 +1,6 @@
 package com.example.nusify.features.auth.presentation
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -31,11 +30,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.painterResource
+import nusify.shared.generated.resources.Res
+import nusify.shared.generated.resources.NuSify___Logo_utama_nobg
 import com.example.nusify.core.designsystem.components.NusifyButton
+import com.example.nusify.core.designsystem.theme.NusifyTheme
 
 @Composable
 fun LoginScreen(
@@ -61,6 +66,22 @@ fun LoginScreen(
         }
     }
 
+    LoginContent(
+        uiState = uiState,
+        snackbarHostState = snackbarHostState,
+        onSignInClick = { viewModel.handleIntent(AuthUiIntent.SignInWithGoogle) },
+        modifier = modifier
+    )
+}
+
+@Composable
+fun LoginContent(
+    uiState: AuthUiState,
+    onSignInClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
+) {
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -77,37 +98,25 @@ fun LoginScreen(
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(top = 48.dp)
+                modifier = Modifier.padding(top = 40.dp)
             ) {
-                Surface(
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    modifier = Modifier.size(72.dp)
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text(
-                            text = "⚡",
-                            fontSize = 32.sp
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Text(
-                    text = "NuSify",
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = MaterialTheme.colorScheme.onBackground
+                Image(
+                    painter = painterResource(Res.drawable.NuSify___Logo_utama_nobg),
+                    contentDescription = "NuSify Logo",
+                    modifier = Modifier
+                        .height(64.dp)
+                        .padding(horizontal = 16.dp),
+                    contentScale = ContentScale.Fit
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "Secure cross-platform catalog consumer powered by Ktor and Compose Multiplatform",
+                    text = "Professional web development and maintenance solutions for modern businesses",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 16.dp)
+                    modifier = Modifier.padding(horizontal = 24.dp)
                 )
             }
 
@@ -117,21 +126,9 @@ fun LoginScreen(
                     .padding(vertical = 32.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                SecurityFeatureCard(
-                    icon = "🛡️",
-                    title = "Hardware-Backed Security",
-                    description = "Tokens sealed in Keystore and Keychain with zero plain text storage."
-                )
-                SecurityFeatureCard(
-                    icon = "🔒",
-                    title = "Certificate Pinning",
-                    description = "Public key hashes enforced against man-in-the-middle interception."
-                )
-                SecurityFeatureCard(
-                    icon = "⚡",
-                    title = "Resilient Auto-Refresh",
-                    description = "Ktor Auth interceptor handles 401 token rotations seamlessly."
-                )
+                serviceFeatures.forEach { feature ->
+                    ServiceFeatureCard(feature = feature)
+                }
             }
 
             Column(
@@ -142,7 +139,7 @@ fun LoginScreen(
             ) {
                 NusifyButton(
                     text = "Continue with Google",
-                    onClick = { viewModel.handleIntent(AuthUiIntent.SignInWithGoogle) },
+                    onClick = onSignInClick,
                     isLoading = uiState.isLoading,
                     leadingIcon = {
                         Text(text = "G", fontWeight = FontWeight.Bold, fontSize = 18.sp)
@@ -152,7 +149,7 @@ fun LoginScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Protected with ProGuard R8 Bytecode Obfuscation",
+                    text = "Reliable hosting, domain management, and transparent pricing",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -161,11 +158,37 @@ fun LoginScreen(
     }
 }
 
+private data class ServiceFeature(
+    val icon: String,
+    val title: String,
+    val description: String,
+    val badge: String
+)
+
+private val serviceFeatures = listOf(
+    ServiceFeature(
+        icon = "🔄",
+        title = "Managed Web Solutions",
+        description = "Full website creation with ongoing maintenance, domain, cloud hosting, and SSL included under one flexible subscription.",
+        badge = "Subscription"
+    ),
+    ServiceFeature(
+        icon = "📦",
+        title = "Static & Standalone Sites",
+        description = "One-off build fee with zero recurring costs. Perfect for landing pages, portfolio sites, and static apps that need no ongoing maintenance.",
+        badge = "One-Time"
+    ),
+    ServiceFeature(
+        icon = "🚀",
+        title = "E-Commerce & Custom Systems",
+        description = "Full-stack web applications, payment gateway integrations, custom databases, and dedicated VIP infrastructure.",
+        badge = "Scale"
+    )
+)
+
 @Composable
-private fun SecurityFeatureCard(
-    icon: String,
-    title: String,
-    description: String,
+private fun ServiceFeatureCard(
+    feature: ServiceFeature,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -174,35 +197,60 @@ private fun SecurityFeatureCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.Top
         ) {
             Surface(
                 shape = RoundedCornerShape(10.dp),
                 color = MaterialTheme.colorScheme.surfaceVariant,
-                modifier = Modifier.size(42.dp)
+                modifier = Modifier.size(40.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text(text = icon, fontSize = 18.sp)
+                    Text(text = feature.icon, fontSize = 18.sp)
                 }
             }
-            Spacer(modifier = Modifier.width(14.dp))
-            Column {
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Surface(
+                    shape = RoundedCornerShape(4.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    Text(
+                        text = feature.badge.uppercase(),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        letterSpacing = 0.5.sp,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = title,
+                    text = feature.title,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = description,
+                    text = feature.description,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
+    }
+}
+
+@Preview
+@Composable
+fun LoginScreenPreview() {
+    NusifyTheme {
+        LoginContent(
+            uiState = AuthUiState(),
+            onSignInClick = {},
+        )
     }
 }
