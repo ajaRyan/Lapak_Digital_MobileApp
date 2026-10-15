@@ -1,21 +1,46 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Hardened R8 Obfuscation & Reverse Engineering Defenses
+-repackageclasses ''
+-allowaccessmodification
+-overloadaggressively
+-useuniqueclassmembernames
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Strip logging calls from release binaries
+-assumenosideeffects class android.util.Log {
+    public static boolean isLoggable(java.lang.String, int);
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+    public static int w(...);
+    public static int e(...);
+}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Source code masking
+-renamesourcefileattribute SourceFile
+-keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Kotlinx Serialization Rules
+-keepclassmembers class * {
+    @kotlinx.serialization.SerialName <fields>;
+}
+-keepclassmembers class * {
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-keep,allowobfuscation class * implements kotlinx.serialization.internal.GeneratedSerializer { *; }
+-keepclassmembers class * implements kotlinx.serialization.KSerializer { <fields>; <methods>; }
+-keepclasseswithmembers class * {
+    @kotlinx.serialization.Serializable <init>(...);
+}
+
+# Ktor & OkHttp Engine Rules
+-dontwarn io.ktor.**
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn kotlinx.coroutines.**
+
+# Koin Dependency Injection
+-dontwarn org.koin.**
+-keep class org.koin.** { *; }
+
+# Android Security & Credentials
+-dontwarn androidx.credentials.**
+-dontwarn androidx.security.crypto.**

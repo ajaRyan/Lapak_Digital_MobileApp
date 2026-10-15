@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">fakestoreapi.com</domain>
+        <pin-set expiration="2027-12-31">
+            <pin digest="SHA-256">kIdp6NNEd8wsfkYv2tPVZZ36hpTrAhGJf45jAzUgJEg=</pin>
+            <pin digest="SHA-256">FEz2sgPfWgkdTBCHObykiMiig5r01hNeKsLis723878=</pin>
+            <pin digest="SHA-256">Y9mvm0exBk1JoQ57f9VmElCR/ANeuqUORHmxUmn9HYk=</pin>
+        </pin-set>
+    </domain-config>
+</network-security-config>
