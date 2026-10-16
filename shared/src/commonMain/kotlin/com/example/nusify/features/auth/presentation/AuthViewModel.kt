@@ -76,7 +76,7 @@ class AuthViewModel(
                                     isAuthenticated = true
                                 )
                             }
-                            _effectChannel.send(AuthUiEffect.NavigateToCatalog)
+                            _effectChannel.send(AuthUiEffect.NavigateToMain)
                         }
                         is NetworkResult.Error -> {
                             _uiState.update {

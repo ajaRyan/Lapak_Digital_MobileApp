@@ -7,8 +7,8 @@ import com.example.nusify.core.designsystem.theme.NusifyTheme
 import com.example.nusify.features.auth.presentation.AuthUiState
 import com.example.nusify.features.auth.presentation.LoginContent
 import com.example.nusify.features.catalog.domain.model.Product
-import com.example.nusify.features.catalog.presentation.CatalogContent
 import com.example.nusify.features.catalog.presentation.CatalogUiState
+import com.example.nusify.features.catalog.presentation.MainContent
 
 private val sampleProducts = listOf(
     Product(
@@ -92,105 +92,92 @@ fun LoginScreenLoadingPreview() {
 
 // Catalog Screen Previews
 
-@Preview(name = "Catalog Screen - Light", showBackground = true)
+// Main Screen Previews
+
+@Preview(name = "Main Screen - Light", showBackground = true)
 @Composable
-fun CatalogScreenPreview() {
+fun MainScreenPreview() {
     NusifyTheme(darkTheme = false) {
-        CatalogContent(
+        MainContent(
             uiState = CatalogUiState(
-                products = sampleProducts,
-                filteredProducts = sampleProducts,
-                categories = sampleCategories,
-                selectedCategory = "All",
+                activeSubscription = com.example.nusify.features.catalog.data.local.StaticSubscriptionDataSource.dummyActiveSubscription,
+                subscriptionPlans = com.example.nusify.features.catalog.data.local.StaticSubscriptionDataSource.subscriptionPlans,
+                platformFeatures = com.example.nusify.features.catalog.data.local.StaticSubscriptionDataSource.platformFeatures,
+                selectedDurationMonths = 1
             ),
-            onSearchChange = {},
-            onClearSearch = {},
-            onSelectCategory = {},
-            onProductClick = {},
+            onDurationSelect = {},
+            onOrderPlan = {},
             onRetryClick = {},
-            onLogoutClick = {},
+            onLogoutClick = {}
         )
     }
 }
 
-@Preview(name = "Catalog Screen - Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview(name = "Main Screen - Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
-fun CatalogScreenDarkPreview() {
+fun MainScreenDarkPreview() {
     NusifyTheme(darkTheme = true) {
-        CatalogContent(
+        MainContent(
             uiState = CatalogUiState(
-                products = sampleProducts,
-                filteredProducts = sampleProducts,
-                categories = sampleCategories,
-                selectedCategory = "All",
+                activeSubscription = com.example.nusify.features.catalog.data.local.StaticSubscriptionDataSource.dummyActiveSubscription,
+                subscriptionPlans = com.example.nusify.features.catalog.data.local.StaticSubscriptionDataSource.subscriptionPlans,
+                platformFeatures = com.example.nusify.features.catalog.data.local.StaticSubscriptionDataSource.platformFeatures,
+                selectedDurationMonths = 12
             ),
-            onSearchChange = {},
-            onClearSearch = {},
-            onSelectCategory = {},
-            onProductClick = {},
+            onDurationSelect = {},
+            onOrderPlan = {},
             onRetryClick = {},
-            onLogoutClick = {},
+            onLogoutClick = {}
         )
     }
 }
 
-@Preview(name = "Catalog Screen - Loading", showBackground = true)
+@Preview(name = "Main Screen - Loading", showBackground = true)
 @Composable
-fun CatalogScreenLoadingPreview() {
+fun MainScreenLoadingPreview() {
     NusifyTheme(darkTheme = false) {
-        CatalogContent(
+        MainContent(
             uiState = CatalogUiState(
                 isLoading = true,
-                categories = sampleCategories,
+                subscriptionPlans = emptyList()
             ),
-            onSearchChange = {},
-            onClearSearch = {},
-            onSelectCategory = {},
-            onProductClick = {},
+            onDurationSelect = {},
+            onOrderPlan = {},
             onRetryClick = {},
-            onLogoutClick = {},
+            onLogoutClick = {}
         )
     }
 }
 
-@Preview(name = "Catalog Screen - Empty", showBackground = true)
+@Preview(name = "Main Screen - Empty", showBackground = true)
 @Composable
-fun CatalogScreenEmptyPreview() {
+fun MainScreenEmptyPreview() {
     NusifyTheme(darkTheme = false) {
-        CatalogContent(
+        MainContent(
             uiState = CatalogUiState(
-                products = sampleProducts,
-                filteredProducts = emptyList(),
-                categories = sampleCategories,
-                searchQuery = "Unknown Item",
+                subscriptionPlans = emptyList()
             ),
-            onSearchChange = {},
-            onClearSearch = {},
-            onSelectCategory = {},
-            onProductClick = {},
+            onDurationSelect = {},
+            onOrderPlan = {},
             onRetryClick = {},
-            onLogoutClick = {},
+            onLogoutClick = {}
         )
     }
 }
 
-@Preview(name = "Catalog Screen - Error", showBackground = true)
+@Preview(name = "Main Screen - Error", showBackground = true)
 @Composable
-fun CatalogScreenErrorPreview() {
+fun MainScreenErrorPreview() {
     NusifyTheme(darkTheme = false) {
-        CatalogContent(
+        MainContent(
             uiState = CatalogUiState(
-                errorMessage = "Failed to connect to catalog service. Check your internet connection.",
-                products = emptyList(),
-                filteredProducts = emptyList(),
-                categories = sampleCategories,
+                errorMessage = "Gagal memuat paket langganan. Periksa koneksi internet Anda.",
+                subscriptionPlans = emptyList()
             ),
-            onSearchChange = {},
-            onClearSearch = {},
-            onSelectCategory = {},
-            onProductClick = {},
+            onDurationSelect = {},
+            onOrderPlan = {},
             onRetryClick = {},
-            onLogoutClick = {},
+            onLogoutClick = {}
         )
     }
 }

@@ -16,5 +16,5 @@ val featureCatalogModule = module {
     factory { GetProductsUseCase(get()) }
     factory { GetProductDetailUseCase(get()) }
     factory { GetCategoriesUseCase(get()) }
-    viewModel { CatalogViewModel(get(), get()) }
+    viewModel { CatalogViewModel() }
 }

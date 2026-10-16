@@ -17,6 +17,6 @@ sealed interface AuthUiIntent {
 }
 
 sealed interface AuthUiEffect {
-    data object NavigateToCatalog : AuthUiEffect
+    data object NavigateToMain : AuthUiEffect
     data class ShowSnackbar(val message: String) : AuthUiEffect
 }

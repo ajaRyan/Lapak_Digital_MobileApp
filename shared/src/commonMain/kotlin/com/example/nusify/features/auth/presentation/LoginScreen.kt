@@ -45,7 +45,7 @@ import com.example.nusify.core.designsystem.theme.NusifyTheme
 @Composable
 fun LoginScreen(
     viewModel: AuthViewModel,
-    onNavigateToCatalog: () -> Unit,
+    onNavigateToMain: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -54,7 +54,7 @@ fun LoginScreen(
     LaunchedEffect(Unit) {
         viewModel.effects.collect { effect ->
             when (effect) {
-                is AuthUiEffect.NavigateToCatalog -> onNavigateToCatalog()
+                is AuthUiEffect.NavigateToMain -> onNavigateToMain()
                 is AuthUiEffect.ShowSnackbar -> snackbarHostState.showSnackbar(effect.message)
             }
         }
@@ -62,7 +62,7 @@ fun LoginScreen(
 
     LaunchedEffect(uiState.isAuthenticated) {
         if (uiState.isAuthenticated) {
-            onNavigateToCatalog()
+            onNavigateToMain()
         }
     }
 

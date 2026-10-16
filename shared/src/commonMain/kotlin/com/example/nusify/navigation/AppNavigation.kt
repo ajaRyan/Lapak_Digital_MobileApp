@@ -12,14 +12,14 @@ import com.example.nusify.features.auth.presentation.AuthViewModel
 import com.example.nusify.features.auth.presentation.LoginScreen
 import com.example.nusify.features.catalog.domain.usecase.GetProductDetailUseCase
 import com.example.nusify.features.catalog.presentation.CatalogDetailScreen
-import com.example.nusify.features.catalog.presentation.CatalogScreen
 import com.example.nusify.features.catalog.presentation.CatalogViewModel
+import com.example.nusify.features.catalog.presentation.MainScreen
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 object AppRoutes {
     const val LOGIN = "login"
-    const val CATALOG = "catalog"
+    const val MAIN = "main"
     const val DETAIL = "detail/{productId}"
 
     fun detail(id: Long): String = "detail/$id"
@@ -40,26 +40,26 @@ fun AppNavigation(
             val authViewModel = koinViewModel<AuthViewModel>()
             LoginScreen(
                 viewModel = authViewModel,
-                onNavigateToCatalog = {
-                    navController.navigate(AppRoutes.CATALOG) {
+                onNavigateToMain = {
+                    navController.navigate(AppRoutes.MAIN) {
                         popUpTo(AppRoutes.LOGIN) { inclusive = true }
                     }
                 }
             )
         }
 
-        composable(AppRoutes.CATALOG) {
+        composable(AppRoutes.MAIN) {
             val catalogViewModel = koinViewModel<CatalogViewModel>()
             val authViewModel = koinViewModel<AuthViewModel>()
-            CatalogScreen(
+            MainScreen(
                 viewModel = catalogViewModel,
-                onNavigateToDetail = { productId ->
-                    navController.navigate(AppRoutes.detail(productId))
+                onNavigateToCheckout = { planId, durationMonths ->
+                    // Akan dinavigasikan ke Checkout / Domain Setup
                 },
                 onLogoutClick = {
                     authViewModel.handleIntent(AuthUiIntent.SignOut)
                     navController.navigate(AppRoutes.LOGIN) {
-                        popUpTo(AppRoutes.CATALOG) { inclusive = true }
+                        popUpTo(AppRoutes.MAIN) { inclusive = true }
                     }
                 }
             )
