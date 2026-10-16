@@ -33,7 +33,7 @@ fun AppNavigation(
 
     NavHost(
         navController = navController,
-        startDestination = AppRoutes.LOGIN,
+        startDestination = AppRoutes.MAIN,
         modifier = modifier
     ) {
         composable(AppRoutes.LOGIN) {
@@ -58,9 +58,7 @@ fun AppNavigation(
                 },
                 onLogoutClick = {
                     authViewModel.handleIntent(AuthUiIntent.SignOut)
-                    navController.navigate(AppRoutes.LOGIN) {
-                        popUpTo(AppRoutes.MAIN) { inclusive = true }
-                    }
+                    navController.navigate(AppRoutes.LOGIN)
                 }
             )
         }
