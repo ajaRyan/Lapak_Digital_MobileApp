@@ -55,6 +55,7 @@ import com.example.nusify.features.catalog.domain.model.SubscriptionPlan
 @Composable
 fun MainScreen(
     viewModel: CatalogViewModel,
+    onNavigateToFeatures: () -> Unit,
     onNavigateToCheckout: (planId: String, durationMonths: Int) -> Unit,
     onLogoutClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -81,6 +82,7 @@ fun MainScreen(
         onOrderPlan = { planId ->
             viewModel.handleIntent(CatalogUiIntent.OrderPlan(planId, uiState.selectedDurationMonths))
         },
+        onNavigateToFeatures = onNavigateToFeatures,
         onRetryClick = { viewModel.handleIntent(CatalogUiIntent.Refresh) },
         onLogoutClick = onLogoutClick,
         modifier = modifier,
@@ -93,6 +95,7 @@ fun MainContent(
     uiState: CatalogUiState,
     onDurationSelect: (Int) -> Unit,
     onOrderPlan: (String) -> Unit,
+    onNavigateToFeatures: () -> Unit = {},
     onRetryClick: () -> Unit,
     onLogoutClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -215,11 +218,12 @@ fun MainContent(
                         )
                     }
 
-                    // 4. Platform Value Propositions (features table)
+                    // 4. Platform Value Propositions Teaser & Navigation
                     if (uiState.platformFeatures.isNotEmpty()) {
                         item {
-                            PlatformFeaturesSection(
+                            PlatformFeaturesTeaserSection(
                                 features = uiState.platformFeatures,
+                                onNavigateToFeatures = onNavigateToFeatures,
                                 modifier = Modifier.padding(horizontal = 16.dp)
                             )
                         }
@@ -549,45 +553,78 @@ fun PlanFeatureItem(
 }
 
 @Composable
-fun PlatformFeaturesSection(
+fun PlatformFeaturesTeaserSection(
     features: List<PlatformFeature>,
+    onNavigateToFeatures: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    Card(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        border = CardDefaults.outlinedCardBorder()
     ) {
-        Text(
-            text = "Keunggulan Platform NuSify",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-
-        features.sortedBy { it.displayOrder }.forEach { feat ->
-            Card(
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(18.dp)
+        ) {
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                ),
-                border = CardDefaults.outlinedCardBorder()
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(modifier = Modifier.padding(16.dp)) {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = feat.title,
+                        text = "Keunggulan & Fitur Layanan",
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = feat.description,
-                        style = MaterialTheme.typography.bodyMedium,
+                        text = "Tersedia ${features.size} kapabilitas ekosistem NuSify mulai dari Web, Android, hingga Mode Offline.",
+                        style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // Highlight preview list
+            features.take(3).forEach { feat ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primary)
+                    )
+                    Text(
+                        text = feat.title,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            NusifyButton(
+                text = "Lihat Seluruh Fitur Layanan",
+                onClick = onNavigateToFeatures,
+                variant = NusifyButtonVariant.Secondary
+            )
         }
     }
 }

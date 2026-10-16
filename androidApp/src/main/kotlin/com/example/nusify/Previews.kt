@@ -107,6 +107,7 @@ fun MainScreenPreview() {
             ),
             onDurationSelect = {},
             onOrderPlan = {},
+            onNavigateToFeatures = {},
             onRetryClick = {},
             onLogoutClick = {}
         )
@@ -126,6 +127,7 @@ fun MainScreenDarkPreview() {
             ),
             onDurationSelect = {},
             onOrderPlan = {},
+            onNavigateToFeatures = {},
             onRetryClick = {},
             onLogoutClick = {}
         )
@@ -143,6 +145,7 @@ fun MainScreenLoadingPreview() {
             ),
             onDurationSelect = {},
             onOrderPlan = {},
+            onNavigateToFeatures = {},
             onRetryClick = {},
             onLogoutClick = {}
         )
@@ -159,6 +162,7 @@ fun MainScreenEmptyPreview() {
             ),
             onDurationSelect = {},
             onOrderPlan = {},
+            onNavigateToFeatures = {},
             onRetryClick = {},
             onLogoutClick = {}
         )
@@ -176,6 +180,7 @@ fun MainScreenErrorPreview() {
             ),
             onDurationSelect = {},
             onOrderPlan = {},
+            onNavigateToFeatures = {},
             onRetryClick = {},
             onLogoutClick = {}
         )

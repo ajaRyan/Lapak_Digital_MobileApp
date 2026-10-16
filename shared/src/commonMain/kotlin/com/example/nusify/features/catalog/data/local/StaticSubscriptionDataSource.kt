@@ -150,27 +150,59 @@ object StaticSubscriptionDataSource {
     val platformFeatures: List<PlatformFeature> = listOf(
         PlatformFeature(
             id = "pf-1",
-            title = "Performa Cepat & SEO Friendly",
-            description = "Struktur kode modern memastikan skor Core Web Vitals optimal agar website mudah ditemukan di Google.",
-            iconName = "speed",
-            category = "performance",
+            title = "Pembuatan Website",
+            description = "Buat website profesional dengan fitur-fitur dasar yang dibutuhkan bisnis Anda, mudah dan cepat.",
+            iconName = "globe",
+            category = "Layanan Pengembangan",
             displayOrder = 1
         ),
         PlatformFeature(
             id = "pf-2",
-            title = "Keamanan & SSL Otomatis",
-            description = "Sertifikat SSL gratis, proteksi serangan DDoS, dan pembaruan sistem berkala untuk menjaga data Anda tetap aman.",
-            iconName = "security",
-            category = "security",
+            title = "Versi Desktop",
+            description = "Nikmati layanan NuSify langsung dari komputer Anda. Pengalaman penuh tanpa batas browser.",
+            iconName = "desktop",
+            category = "Platform & Ekosistem",
             displayOrder = 2
         ),
         PlatformFeature(
             id = "pf-3",
-            title = "Desain Responsif Multi-Device",
-            description = "Tampilan nyaman di smartphone, tablet, maupun layar desktop dengan navigasi sentuh yang mulus.",
-            iconName = "responsive",
-            category = "design",
+            title = "Aplikasi Android",
+            description = "Dikembangkan dengan Kotlin Multiplatform agar berjalan mulus dan optimal di perangkat Android.",
+            iconName = "android",
+            category = "Platform & Ekosistem",
             displayOrder = 3
+        ),
+        PlatformFeature(
+            id = "pf-4",
+            title = "Solusi UMKM",
+            description = "Layanan langganan software dirancang khusus untuk kebutuhan usaha mikro, kecil, dan menengah.",
+            iconName = "umkm",
+            category = "Layanan Pengembangan",
+            displayOrder = 4
+        ),
+        PlatformFeature(
+            id = "pf-5",
+            title = "Mode Offline",
+            description = "Tetap produktif meski tanpa koneksi internet dengan dukungan mode offline NuSify.",
+            iconName = "offline",
+            category = "Keandalan & Keamanan",
+            displayOrder = 5
+        ),
+        PlatformFeature(
+            id = "pf-6",
+            title = "Keamanan Data",
+            description = "Data terenkripsi untuk membantu menjaga keamanan informasi bisnis Anda.",
+            iconName = "security",
+            category = "Keandalan & Keamanan",
+            displayOrder = 6
+        ),
+        PlatformFeature(
+            id = "pf-7",
+            title = "Website Portofolio",
+            description = "Opsi sekali pembelian website statis (ideal untuk kaum muda yang ingin portofolio online).",
+            iconName = "portfolio",
+            category = "Layanan Pengembangan",
+            displayOrder = 7
         )
     )
 }
