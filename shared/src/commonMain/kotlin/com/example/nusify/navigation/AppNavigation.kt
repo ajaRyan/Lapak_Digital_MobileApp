@@ -13,6 +13,7 @@ import com.example.nusify.features.auth.presentation.LoginScreen
 import com.example.nusify.features.catalog.domain.usecase.GetProductDetailUseCase
 import com.example.nusify.features.catalog.presentation.CatalogDetailScreen
 import com.example.nusify.features.catalog.presentation.CatalogViewModel
+import com.example.nusify.features.catalog.presentation.CheckoutSummaryScreen
 import com.example.nusify.features.catalog.presentation.FeaturesScreen
 import com.example.nusify.features.catalog.presentation.MainScreen
 import org.koin.compose.koinInject
@@ -23,8 +24,10 @@ object AppRoutes {
     const val MAIN = "main"
     const val FEATURES = "features"
     const val DETAIL = "detail/{productId}"
+    const val CHECKOUT = "checkout/{planId}/{durationMonths}"
 
     fun detail(id: Long): String = "detail/$id"
+    fun checkout(planId: String, durationMonths: Int): String = "checkout/$planId/$durationMonths"
 }
 
 @Composable
@@ -59,7 +62,7 @@ fun AppNavigation(
                     navController.navigate(AppRoutes.FEATURES)
                 },
                 onNavigateToCheckout = { planId, durationMonths ->
-                    // Akan dinavigasikan ke Checkout / Domain Setup
+                    navController.navigate(AppRoutes.checkout(planId, durationMonths))
                 },
                 onLogoutClick = {
                     authViewModel.handleIntent(AuthUiIntent.SignOut)
@@ -87,6 +90,23 @@ fun AppNavigation(
                 productId = productId,
                 getProductDetailUseCase = getProductDetailUseCase,
                 onBackClick = { navController.popBackStack() }
+            )
+        }
+
+        composable(
+            route = AppRoutes.CHECKOUT,
+            arguments = listOf(
+                navArgument("planId") { type = NavType.StringType },
+                navArgument("durationMonths") { type = NavType.IntType }
+            )
+        ) { backStackEntry ->
+            val planId = backStackEntry.arguments?.getString("planId").orEmpty()
+            val durationMonths = backStackEntry.arguments?.getInt("durationMonths") ?: 1
+            CheckoutSummaryScreen(
+                planId = planId,
+                durationMonths = durationMonths,
+                onBackClick = { navController.popBackStack() },
+                onOrderConfirmed = { navController.popBackStack(AppRoutes.MAIN, inclusive = false) }
             )
         }
     }

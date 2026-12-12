@@ -1,0 +1,3 @@
+# Sample configuration values for local Android development (do not commit real credentials)
+NUSIFY_BASE_URL=https://fakestoreapi.com
+NUSIFY_GOOGLE_CLIENT_ID=REPLACE_WITH_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com

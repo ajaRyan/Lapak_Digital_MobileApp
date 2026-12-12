@@ -1,6 +1,6 @@
 package com.example.nusify.core.network
 
-import com.example.nusify.core.security.ObfuscatedSecrets
+import com.example.nusify.core.config.AppConfig
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpTimeout
@@ -65,7 +65,7 @@ object KtorClientFactory {
             }
 
             defaultRequest {
-                url(ObfuscatedSecrets.getBaseUrl())
+                url(AppConfig.baseUrl)
                 header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
                 header(HttpHeaders.Accept, ContentType.Application.Json.toString())
             }

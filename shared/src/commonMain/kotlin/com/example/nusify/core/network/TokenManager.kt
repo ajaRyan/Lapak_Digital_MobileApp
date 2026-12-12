@@ -1,6 +1,6 @@
 package com.example.nusify.core.network
 
-import com.example.nusify.core.security.SecureStorage
+import com.example.nusify.core.security.KeyValueStorage
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.auth.providers.BearerTokens
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -10,7 +10,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 class TokenManager(
-    private val secureStorage: SecureStorage
+    private val secureStorage: KeyValueStorage
 ) {
     private val mutex = Mutex()
     private val _hasValidToken = MutableStateFlow(false)

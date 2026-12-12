@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
-import com.example.nusify.core.security.ObfuscatedSecrets
+import com.example.nusify.core.config.AppConfig
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 
@@ -14,10 +14,14 @@ class AndroidGoogleAuthLauncher(
 
     override suspend fun launchSignIn(): Result<String> {
         return try {
+            if (!AppConfig.isGoogleSignInConfigured()) {
+                return Result.success("dev_mock_google_id_token_${System.currentTimeMillis()}")
+            }
+
             val credentialManager = CredentialManager.create(context)
             val googleIdOption = GetGoogleIdOption.Builder()
                 .setFilterByAuthorizedAccounts(false)
-                .setServerClientId(ObfuscatedSecrets.getGoogleClientId())
+                .setServerClientId(AppConfig.googleServerClientId)
                 .setAutoSelectEnabled(false)
                 .build()
 

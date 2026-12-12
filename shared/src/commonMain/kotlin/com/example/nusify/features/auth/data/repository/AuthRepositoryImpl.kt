@@ -3,7 +3,7 @@ package com.example.nusify.features.auth.data.repository
 import com.example.nusify.core.common.dispatcher.AppDispatchers
 import com.example.nusify.core.common.result.NetworkResult
 import com.example.nusify.core.network.TokenManager
-import com.example.nusify.core.security.SecureStorage
+import com.example.nusify.core.security.KeyValueStorage
 import com.example.nusify.features.auth.data.remote.AuthRemoteDataSource
 import com.example.nusify.features.auth.domain.model.UserProfile
 import com.example.nusify.features.auth.domain.model.UserSession
@@ -16,7 +16,7 @@ import kotlinx.coroutines.withContext
 class AuthRepositoryImpl(
     private val remoteDataSource: AuthRemoteDataSource,
     private val tokenManager: TokenManager,
-    private val secureStorage: SecureStorage,
+    private val secureStorage: KeyValueStorage,
     private val dispatchers: AppDispatchers
 ) : AuthRepository {
 
