@@ -9,19 +9,31 @@ import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.contentType
+import kotlinx.serialization.json.Json
 
 class AuthRemoteDataSource(
     private val client: HttpClient
 ) {
+    private val json = Json {
+        ignoreUnknownKeys = true
+        isLenient = true
+    }
+
     suspend fun exchangeGoogleToken(idToken: String): NetworkResult<Pair<AuthTokensDto, UserProfileDto>> {
         return try {
             val response = client.post("auth/google") {
+                contentType(ContentType.Application.Json)
                 setBody(GoogleAuthRequestDto(idToken))
             }
             if (response.status == HttpStatusCode.OK) {
-                val tokens = response.body<AuthTokensDto>()
-                val user = response.body<UserProfileDto>()
+                // Read response text once to avoid Ktor DoubleReceiveException when decoding two models
+                val bodyText = response.bodyAsText()
+                val tokens = json.decodeFromString<AuthTokensDto>(bodyText)
+                val user = json.decodeFromString<UserProfileDto>(bodyText)
                 NetworkResult.Success(tokens to user)
             } else {
                 val fallbackTokens = AuthTokensDto(
